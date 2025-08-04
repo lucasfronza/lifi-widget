@@ -7,13 +7,23 @@ import { WalletProvider } from './providers/WalletProvider'
 
 const queryClient = new QueryClient()
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+import { createNetworkConfig, SuiClientProvider } from "@mysten/dapp-kit";
+import { getFullnodeUrl } from "@mysten/sui/client";
+// Config options for the networks you want to connect to
+const { networkConfig } = createNetworkConfig({
+  localnet: { url: getFullnodeUrl("localnet") },
+  mainnet: { url: getFullnodeUrl("mainnet") },
+});
+
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <WalletProvider>
-        <WalletHeader />
-        <App />
-      </WalletProvider>
+      <SuiClientProvider networks={networkConfig} defaultNetwork="mainnet">
+        <WalletProvider>
+          <WalletHeader />
+          <App />
+        </WalletProvider>
+      </SuiClientProvider>
     </QueryClientProvider>
   </React.StrictMode>
 )

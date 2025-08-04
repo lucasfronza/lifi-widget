@@ -7,6 +7,8 @@ import { mainnet } from 'viem/chains'
 import type { Config } from 'wagmi'
 import { createConfig, WagmiProvider } from 'wagmi'
 
+import { WalletProvider as MystenWalletProvider } from "@mysten/dapp-kit"
+
 const projectId = import.meta.env.VITE_WALLET_CONNECT_PROJECT_ID
 
 const connectors = [injected(), walletConnect({ projectId })]
@@ -29,7 +31,12 @@ export const WalletProvider: FC<PropsWithChildren> = ({ children }) => {
 
   return (
     <WagmiProvider config={wagmi.current} reconnectOnMount={false}>
-      {children}
+      <MystenWalletProvider
+        storageKey="li.fi-widget-sui-wallet-connection"
+        autoConnect
+      >
+        {children}
+      </MystenWalletProvider>
     </WagmiProvider>
   )
 }
